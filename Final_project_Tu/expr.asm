@@ -17,8 +17,8 @@
 .text
 .globl expr
 expr:
-    addi $sp, $sp, -8
-    sw   $ra, 4($sp)
+    addi $sp, $sp, -4
+    sw   $ra, 0($sp)
 
     # Kiem tra sum
     jal sum
@@ -36,7 +36,7 @@ expr_loop:
 expr_ok:
     li $v0, 0
 expr_done:
-    lw   $ra, 4($sp)
-    addi $sp, $sp, 8
+    lw   $ra, 0($sp)
+    addi $sp, $sp, 4
     jr   $ra 
 

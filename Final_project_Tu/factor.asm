@@ -20,8 +20,8 @@
 .globl factor
 factor:
 
-    addi $sp, $sp, -8
-    sw   $ra, 4($sp)
+    addi $sp, $sp, -4
+    sw   $ra, 0($sp)
 
     jal  peek      # $v0 dang giu gia tri ASCII cua ki tu sau peek
 
@@ -62,7 +62,7 @@ still_number:
     bne   $t4, $0, is_number_loop
 
 check_depth:
-    slt  $t4, $s7, 8
+    slti  $t4, $s7, 8
     move $v1, $t0
     beq  $t4, $0, E3
 
@@ -72,7 +72,7 @@ check_depth:
     j Done
 is_char:
     # check_depth
-    slt  $t4, $s7, 8
+    slti  $t4, $s7, 8
     move $v1, $s5
     beq  $t4, $0, E3
 
@@ -107,6 +107,6 @@ E3:
     # Viec tra ve $v1 da thuc hien o hai nhanh is_number va is_char
 
 Done:
-    lw $ra, 4($sp)
-    addi $sp, $sp, 8
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
     jr $ra
